@@ -120,23 +120,24 @@ trait HandlesDataBoundValues
 
         $relation = $bind->{$name}();
 
-        if ($relation instanceof BelongsToMany) {
-            $relatedKeyName = $relation->getRelatedKeyName();
-
-            return $relation->getBaseQuery()
-                ->get($relation->getRelated()->qualifyColumn($relatedKeyName))
-                ->pluck($relatedKeyName)
-                ->all();
-        }
-
-        if ($relation instanceof MorphMany) {
-            $parentKeyName = $relation->getLocalKeyName();
-
-            return $relation->getBaseQuery()
-                ->get($relation->getQuery()->qualifyColumn($parentKeyName))
-                ->pluck($parentKeyName)
-                ->all();
-        }
+		switch (true) {
+			case $relation instanceof HasMany:
+				return $relation->getBaseQuery()->$fn();
+			case $relation instanceof BelongsToMany:
+				$relatedKeyName = $relation->getRelatedKeyName();
+				return $relation->getBaseQuery()
+					->get($relation->getRelated()
+						->qualifyColumn($relatedKeyName))
+					->pluck($relatedKeyName)
+					->$fn();
+			case $relation instanceof MorphMany:
+				$parentKeyName = $relation->getLocalKeyName();
+				return $relation->getBaseQuery()
+					->get($relation->getQuery()
+						->qualifyColumn($parentKeyName))
+					->pluck($parentKeyName)
+					->$fn();
+		}
 
         return data_get($bind, $name);
     }

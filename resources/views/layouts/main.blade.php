@@ -8,6 +8,9 @@
 	<meta http-equiv="expires" content="0"/>
 	<meta http-equiv="cache-control" content="max-age=0">
 	<meta http-equiv="cache-control" content="no-cache">
+	<meta name="robots" content="index, follow" />
+	<meta name="description" content="Yachthafen Managment" />
+	<meta name="keywords" content="Yachthafen, Yachthafen Managment, Hafen" />
 	<title>{{ config('app.name', 'Laravel') }}</title>
 	<link rel="apple-touch-icon" sizes="180x180" href="/fav/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="/fav/favicon-32x32.png">

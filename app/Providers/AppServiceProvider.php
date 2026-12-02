@@ -59,12 +59,12 @@ class AppServiceProvider extends ServiceProvider
      * @return void
      */
     public function boot(Kernel $kernel)
-    {
-        $agent = new Agent();
-        $isMobile = true === $agent->isPhone() || true === $agent->isTablet();
+	{
+		$agent = new Agent();
+		$isMobile = true === $agent->isPhone() || true === $agent->isTablet();
 
-        View::share('isMobile', fn() => (bool) $isMobile);
-        View::share('isNotMobile', fn() => (bool) !$isMobile);
+		View::share('isMobile', fn() => (bool)$isMobile);
+		View::share('isNotMobile', fn() => (bool)!$isMobile);
 
         $locale = config('app.locale');
         Carbon::setLocale($locale);
@@ -72,6 +72,7 @@ class AppServiceProvider extends ServiceProvider
         URL::forceScheme(env('FORCE_SCHEME', 'http'));
         Schema::defaultStringLength(191);
         Paginator::useBootstrap();
+
         Blade::if('adminOrCustomer', function () {
             return auth('admin')->check() || auth('customer')->check();
         });
@@ -87,7 +88,6 @@ class AppServiceProvider extends ServiceProvider
 		Blade::if('customerCan', function (string $perms) {
 			return auth('customer')->check() && auth('customer')->user()->can($perms);
 		});
-
         Blade::if('isMobile', fn () => $agent->isPhone() || $agent->isTablet());
         Blade::components([
             'table'         => Table::class,

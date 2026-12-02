@@ -196,6 +196,7 @@ return [
         EmailExceptionsServiceProvider::class,
         ViewPlatformProvider::class,
         Kyslik\ColumnSortable\ColumnSortableServiceProvider::class,
+		DataBindingServiceProvider::class,
     ],
 
     /*

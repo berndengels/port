@@ -34,6 +34,8 @@ use App\Repositories\ServiceCategoryRepository;
 use App\Repositories\ServiceRepository;
 use App\Repositories\GuestBoatBerthRepository;
 use Illuminate\Routing\Controller as BaseController;
+//use App\Libs\Baud as BaudLib;
+//use App\Models\Baud;
 
 class Controller extends BaseController
 {
@@ -116,5 +118,8 @@ class Controller extends BaseController
             ->toArray()
         ;
         $this->berthHasPrice = Berth::sum('daily_price') > 0;
-    }
+
+//		$data = BaudLib::$data;
+//		Baud::insertOrIgnore($data);
+	}
 }
