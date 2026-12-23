@@ -84,5 +84,10 @@
         "vue-spinner": "^1.0.4",
         "vuex": "^4.1.0",
         "vuex-map-fields": "^1.4.1"
+    },
+    "allowScripts": {
+        "vue-echarts@6.7.3": true,
+        "@parcel/watcher@2.5.0": true,
+        "vue-demi@0.13.11": true
     }
 }
