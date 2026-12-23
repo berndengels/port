@@ -64,7 +64,6 @@
         "leaflet-realtime": "^2.2.0",
         "leaflet-ruler": "^1.0.0",
         "leaflet-sidebar": "^0.2.4",
-        "leaflet.boatmarker": "^1.1.5",
         "leaflet.fullscreen": "^2.4.0",
         "lodash": "^4.17.21",
         "mapbox-gl": "^3.9.3",
